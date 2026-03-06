@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Recording Guide - FINAN I Unit 14</title>
     <style>
-        @media print {
-            body { max-width: 100%; margin: 0.4in 0.5in; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -21,15 +21,16 @@
             padding: 50px 45px 60px 45px;
         }
 
+        /* Skip to content link */
         .skip-link {
             position: absolute;
-            top: -40px;
+            top: -100px;
             left: 0;
-            background: #0066cc;
+            background: #1F4E79;
             color: #ffffff;
-            padding: 8px 16px;
+            padding: 12px 24px;
             z-index: 100;
-            font-size: 0.95em;
+            font-weight: 600;
             text-decoration: underline;
         }
 
@@ -37,6 +38,7 @@
             top: 0;
         }
 
+        /* Screen reader only */
         .sr-only {
             position: absolute;
             width: 1px;
@@ -44,25 +46,32 @@
             padding: 0;
             margin: -1px;
             overflow: hidden;
-            clip: rect(0, 0, 0, 0);
+            clip: rect(0,0,0,0);
             white-space: nowrap;
             border: 0;
         }
 
-        *:focus-visible {
-            outline: 3px solid #0066cc;
+        /* Focus styles */
+        :focus-visible {
+            outline: 2px solid #005fcc;
             outline-offset: 2px;
         }
 
+        /* Links */
         a {
-            color: #0066cc;
+            color: #2563eb;
             text-decoration: underline;
         }
 
+        a:hover {
+            color: #1d4ed8;
+        }
+
+        /* Header */
         header {
             margin-bottom: 45px;
             padding-bottom: 25px;
-            border-bottom: 3px solid #0066cc;
+            border-bottom: 3px solid #1F4E79;
         }
 
         h1 {
@@ -75,357 +84,587 @@
 
         .subtitle {
             font-size: 1.1em;
-            color: #545454;
+            color: #5d5241;
             font-weight: 400;
             line-height: 1.5;
         }
 
+        /* Intro box */
+        .intro {
+            background: #ffffff;
+            padding: 28px 30px;
+            border-radius: 6px;
+            margin-bottom: 40px;
+            border-left: 4px solid #1F4E79;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .intro p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro strong {
+            color: #1F4E79;
+            font-weight: 600;
+        }
+
+        /* Headings */
         h2 {
-            font-size: 1.5em;
+            font-size: 1.65em;
             font-weight: 700;
             color: #1a1a1a;
-            margin-top: 40px;
-            margin-bottom: 18px;
+            margin-top: 45px;
+            margin-bottom: 22px;
             padding-bottom: 8px;
             border-bottom: 2px solid #e8dfd1;
         }
 
+        section > h2:first-child {
+            margin-top: 0;
+        }
+
         h3 {
-            font-size: 1.15em;
-            font-weight: 600;
-            color: #0066cc;
-            margin-top: 25px;
-            margin-bottom: 10px;
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #1F4E79;
+            margin-top: 28px;
+            margin-bottom: 14px;
         }
 
-        p {
-            font-size: 0.98em;
-            line-height: 1.65;
-            margin-bottom: 12px;
-        }
-
-        ul, ol {
-            margin-left: 25px;
-            margin-bottom: 15px;
-        }
-
-        li {
-            font-size: 0.98em;
-            line-height: 1.6;
-            margin-bottom: 8px;
-        }
-
-        .tool-box {
+        /* Tool option cards */
+        .tool-card {
             background: #ffffff;
-            padding: 22px 26px;
+            padding: 24px 28px;
             border-radius: 6px;
             margin-bottom: 20px;
-            border-left: 4px solid #0066cc;
+            border-left: 4px solid #1F4E79;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
-        .tool-box h4 {
-            font-size: 1.05em;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 10px;
+        .tool-card h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #1F4E79;
+            margin-bottom: 12px;
         }
 
-        .tip-box {
-            background: #f0f9ff;
-            padding: 18px 22px;
-            border-radius: 6px;
-            margin: 25px 0;
-            border-left: 4px solid #0066cc;
+        .tool-card ol,
+        .tool-card ul {
+            padding-left: 24px;
+            margin: 0;
         }
 
-        .tip-box p {
-            font-size: 0.98em;
+        .tool-card li {
+            margin-bottom: 6px;
+            color: #4a4a4a;
             line-height: 1.6;
+        }
+
+        /* Other options card (muted accent) */
+        .other-options {
+            background: #ffffff;
+            padding: 24px 28px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e8dfd1;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .other-options h4 {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #5d5241;
+            margin-bottom: 12px;
+        }
+
+        .other-options ul {
+            padding-left: 24px;
+            margin: 0;
+        }
+
+        .other-options li {
+            margin-bottom: 6px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        /* Section boxes (tips, checklists) */
+        .section-box {
+            background: #ffffff;
+            padding: 24px 28px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d4a574;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-box h3 {
+            margin-top: 0;
+        }
+
+        .section-box ul {
+            padding-left: 24px;
+            margin: 0;
+        }
+
+        .section-box li {
+            margin-bottom: 8px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .section-box li strong {
             color: #2c3e50;
         }
 
-        .tip-box strong {
-            color: #1e50a0;
-        }
-
-        .example-box {
-            background: #f8f9ff;
-            padding: 18px 22px;
+        /* Content structure timing cards */
+        .timing-card {
+            background: #ffffff;
+            padding: 24px 28px;
             border-radius: 6px;
-            margin: 16px 0;
-            border-left: 4px solid #6366f1;
+            margin-bottom: 20px;
+            border-left: 4px solid #1F4E79;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
-        .example-box strong {
-            color: #4338ca;
+        .timing-card h3 {
+            margin-top: 0;
         }
 
+        .timing-label {
+            display: inline-block;
+            background: #e8f0f8;
+            color: #1F4E79;
+            font-size: 0.82em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 3px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .timing-card p {
+            margin-bottom: 12px;
+            color: #4a4a4a;
+            line-height: 1.65;
+        }
+
+        .timing-card ul {
+            padding-left: 24px;
+            margin-bottom: 14px;
+        }
+
+        .timing-card li {
+            margin-bottom: 6px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .timing-card h4 {
+            font-size: 1em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-top: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* Blockquote styling for example quotes */
         blockquote {
-            background: #fef8f0;
-            border-left: 4px solid #f4a460;
-            padding: 15px 20px;
-            margin: 16px 0;
+            background: linear-gradient(135deg, #f0f5fa 0%, #f7fafd 100%);
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+            padding: 18px 22px;
+            margin: 14px 0 8px 0;
             font-style: italic;
-            border-radius: 4px;
+            color: #2c3e50;
+            line-height: 1.65;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
 
-        .good-example {
-            background: #f0f9f0;
-            padding: 15px 18px;
-            border-radius: 4px;
-            margin: 12px 0;
-            font-size: 0.95em;
+        blockquote::before {
+            content: "\201C";
+            font-size: 1.6em;
+            color: #1F4E79;
+            font-weight: 700;
+            margin-right: 4px;
+            line-height: 0;
+            vertical-align: -0.15em;
+        }
+
+        /* Comparison grid (strong vs weak) */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .comparison-box {
+            background: #ffffff;
+            padding: 24px 28px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-box.strong {
+            border-left: 4px solid #047857;
+        }
+
+        .comparison-box.weak {
+            border-left: 4px solid #b91c1c;
+        }
+
+        .comparison-box h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .comparison-box.strong h3 {
+            color: #047857;
+        }
+
+        .comparison-box.weak h3 {
+            color: #b91c1c;
+        }
+
+        .comparison-box ul {
+            padding-left: 24px;
+            margin: 0;
+        }
+
+        .comparison-box li {
+            margin-bottom: 8px;
+            color: #4a4a4a;
             line-height: 1.6;
-            border-left: 3px solid #059669;
         }
 
-        .good-example strong { color: #059669; }
-
-        .bad-example {
-            background: #fef2f2;
-            padding: 15px 18px;
-            border-radius: 4px;
-            margin: 12px 0;
-            font-size: 0.95em;
-            line-height: 1.6;
-            border-left: 3px solid #dc2626;
+        /* FAQ section using definition list */
+        .faq-list {
+            margin-top: 16px;
         }
-
-        .bad-example strong { color: #dc2626; }
 
         .faq-item {
+            background: #ffffff;
+            padding: 22px 28px;
+            border-radius: 6px;
             margin-bottom: 16px;
+            border-left: 4px solid #1F4E79;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
 
-        .faq-item p {
-            margin-bottom: 6px;
-        }
-
-        .faq-item .question {
-            font-weight: 600;
+        .faq-item dt {
+            font-weight: 700;
+            font-size: 1.05em;
             color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .faq-item dd {
+            color: #4a4a4a;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        /* Bottom-line callout */
+        .callout {
+            background: linear-gradient(135deg, #fef3e7 0%, #fef8f0 100%);
+            border: 2px solid #d4a574;
+            border-radius: 6px;
+            padding: 22px 28px;
+            margin-top: 35px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .callout p {
+            font-size: 1.05em;
+            color: #2c3e50;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .callout strong {
+            color: #1F4E79;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            padding: 28px 35px;
+            border-radius: 6px;
+            margin-top: 50px;
+            border: 1px solid #e8dfd1;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        footer p {
+            color: #57534e;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 30px 20px 40px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header>
-    <h1>Video Recording Guide</h1>
-    <p class="subtitle">How to record and deliver a strong 2&ndash;3 minute investment presentation</p>
-</header>
+    <header>
+        <h1>Video Recording Guide</h1>
+        <p class="subtitle">How to record and submit your 2-3 minute investment recommendation video</p>
+    </header>
 
-<main id="main-content">
+    <main id="main-content">
+        <div class="intro" role="region" aria-label="Overview">
+            <p>Your final deliverable includes a <strong>2-3 minute video</strong> presenting your investment recommendation. This guide covers the technical setup, content structure, and presentation tips to help you record a strong video.</p>
+            <p>You do not need professional equipment or editing skills. A clear recommendation backed by specific evidence from your analysis is what matters most.</p>
+        </div>
 
-<section aria-label="Technical setup">
-<h2>Technical Setup</h2>
+        <!-- Technical Setup -->
+        <section aria-label="Technical setup">
+            <h2>Technical Setup</h2>
 
-<h3>Recording Tool Options</h3>
+            <h3>Recording Tool Options</h3>
 
-<div class="tool-box">
-    <h4>Zoom</h4>
-    <ol>
-        <li>Start a Zoom meeting (you can be the only participant)</li>
-        <li>Click &ldquo;Share Screen&rdquo; to show your Excel or slides</li>
-        <li>Click &ldquo;Record,&rdquo; then &ldquo;Record to this Computer&rdquo;</li>
-        <li>When finished, click &ldquo;Stop Recording&rdquo;</li>
-        <li>Zoom automatically saves and converts to MP4</li>
-        <li>Upload to YouTube (unlisted) or a file sharing platform</li>
-    </ol>
-</div>
+            <div class="tool-card">
+                <h4>Zoom</h4>
+                <ol>
+                    <li>Start a Zoom meeting (you can be the only participant)</li>
+                    <li>Click "Share Screen" to show your Excel or slides</li>
+                    <li>Click "Record," then "Record to this Computer"</li>
+                    <li>When finished, click "Stop Recording"</li>
+                    <li>Zoom automatically saves and converts to MP4</li>
+                    <li>Upload to YouTube (unlisted) or a file sharing platform</li>
+                </ol>
+            </div>
 
-<div class="tool-box">
-    <h4>Loom</h4>
-    <ol>
-        <li>Install Loom browser extension or desktop app</li>
-        <li>Click Loom icon, then choose &ldquo;Screen + Camera&rdquo; or &ldquo;Screen Only&rdquo;</li>
-        <li>Select which window or tab to record</li>
-        <li>Click &ldquo;Start Recording&rdquo;</li>
-        <li>When finished, click &ldquo;Stop.&rdquo; Loom automatically uploads and gives you a shareable link</li>
-        <li>Copy the link to submit</li>
-    </ol>
-</div>
+            <div class="tool-card">
+                <h4>Loom</h4>
+                <ol>
+                    <li>Install the Loom browser extension or desktop app</li>
+                    <li>Click the Loom icon, then choose "Screen + Camera" or "Screen Only"</li>
+                    <li>Select which window or tab to record</li>
+                    <li>Click "Start Recording"</li>
+                    <li>When finished, click "Stop" (Loom automatically uploads and gives you a shareable link)</li>
+                    <li>Copy the link to submit</li>
+                </ol>
+            </div>
 
-<div class="tool-box">
-    <h4>Phone Camera</h4>
-    <ol>
-        <li>Set up your phone on a stable surface or tripod</li>
-        <li>Frame yourself clearly with good lighting</li>
-        <li>Record yourself presenting (can show printed charts or use a second device to display Excel)</li>
-        <li>Upload the video to YouTube, Google Drive, or Dropbox</li>
-        <li>Get a shareable link</li>
-    </ol>
-</div>
+            <div class="tool-card">
+                <h4>Phone Camera</h4>
+                <ol>
+                    <li>Set up your phone on a stable surface or tripod</li>
+                    <li>Frame yourself clearly with good lighting</li>
+                    <li>Record yourself presenting (you can show printed charts or use a second device to display Excel)</li>
+                    <li>Upload the video to YouTube, Google Drive, or Dropbox</li>
+                    <li>Get a shareable link</li>
+                </ol>
+            </div>
 
-<div class="tool-box">
-    <h4>Other Options</h4>
-    <ul>
-        <li>QuickTime (Mac): screen recording built into macOS</li>
-        <li>OBS Studio (free, professional-grade)</li>
-        <li>PowerPoint record feature (if using slides)</li>
-    </ul>
-</div>
+            <div class="other-options">
+                <h4>Other Options</h4>
+                <ul>
+                    <li><strong>QuickTime (Mac)</strong> - screen recording built into macOS</li>
+                    <li><strong>OBS Studio</strong> - free, professional-grade recording software</li>
+                    <li><strong>PowerPoint record feature</strong> - useful if you are presenting from slides</li>
+                </ul>
+            </div>
 
-<h3>Technical Tips</h3>
+            <div class="section-box">
+                <h3>Technical Tips</h3>
+                <ul>
+                    <li><strong>Audio quality matters more than video quality.</strong> Find a quiet location and speak clearly.</li>
+                    <li><strong>Lighting:</strong> Face a window or lamp. Do not have bright light behind you.</li>
+                    <li><strong>Framing:</strong> If on camera, position yourself in the center of the frame with some headroom.</li>
+                    <li><strong>Test first:</strong> Record 10 seconds to verify audio and video before doing the full recording.</li>
+                </ul>
+            </div>
+        </section>
 
-<ul>
-    <li><strong>Audio quality matters more than video quality.</strong> Find a quiet location and speak clearly.</li>
-    <li><strong>Lighting:</strong> Face a window or lamp. Do not have bright light behind you.</li>
-    <li><strong>Framing:</strong> If on camera, position yourself in center of frame with some headroom.</li>
-    <li><strong>Test first:</strong> Record 10 seconds to verify audio and video before doing the full recording.</li>
-</ul>
-</section>
+        <!-- Content Structure -->
+        <section aria-label="Content structure">
+            <h2>Content Structure</h2>
 
-<section aria-label="Content structure">
-<h2>Content Structure</h2>
+            <div class="timing-card">
+                <h3>Introduction <span class="timing-label">30 seconds</span></h3>
+                <p>State clearly:</p>
+                <ul>
+                    <li>Your name</li>
+                    <li>The company you analyzed</li>
+                    <li>Your investment recommendation (Buy, Hold, or Sell)</li>
+                    <li>One-sentence thesis: "I recommend [buying/holding/selling] [Company] because..."</li>
+                </ul>
+                <h4>Example</h4>
+                <blockquote>
+                    Hi, I'm Sarah Chen. I analyzed Costco Wholesale, and I recommend buying the stock. Costco demonstrates consistent revenue growth, industry-leading operating efficiency, and a membership model that creates reliable recurring revenue.
+                </blockquote>
+            </div>
 
-<h3>Introduction (30 seconds)</h3>
+            <div class="timing-card">
+                <h3>Key Analysis <span class="timing-label">90 seconds</span></h3>
+                <p>Highlight 1-2 insights that drove your recommendation. Show evidence from your Excel model.</p>
 
-<p>State clearly:</p>
-<ul>
-    <li>Your name</li>
-    <li>The company you analyzed</li>
-    <li>Your investment recommendation (Buy, Hold, or Sell)</li>
-    <li>One-sentence thesis: &ldquo;I recommend [buying/holding/selling] [Company] because...&rdquo;</li>
-</ul>
+                <h4>What to Show</h4>
+                <ul>
+                    <li>A chart from your Excel file (revenue trend, margin compression, cash flow, etc.)</li>
+                    <li>Specific numbers that support your thesis</li>
+                    <li>One key pattern you identified (growth rate, anomaly, competitive advantage)</li>
+                </ul>
 
-<blockquote>
-    <strong>Example:</strong> &ldquo;Hi, I am Sarah Chen. I analyzed Costco Wholesale, and I recommend buying the stock. Costco demonstrates consistent revenue growth, industry-leading operating efficiency, and a membership model that creates reliable recurring revenue.&rdquo;
-</blockquote>
+                <h4>Example Insights</h4>
+                <ul>
+                    <li>"Revenue CAGR of 15% exceeded industry average, driven by market share gains in premium segments"</li>
+                    <li>"Operating margins compressed from 18% to 12% over five years due to rising labor costs, a concerning trend"</li>
+                    <li>"Free cash flow grew even while revenue declined, showing excellent cost discipline"</li>
+                    <li>"The company's debt-to-equity ratio tripled in two years, creating refinancing risk"</li>
+                </ul>
 
-<h3>Key Analysis (90 seconds)</h3>
+                <h4>What to Explain</h4>
+                <ul>
+                    <li>What you found in the financial data that matters most</li>
+                    <li>Why this insight supports your Buy/Hold/Sell recommendation</li>
+                    <li>How this connects to business fundamentals</li>
+                </ul>
+            </div>
 
-<p>Highlight 1&ndash;2 insights that drove your recommendation. Show evidence from your Excel model.</p>
+            <div class="timing-card">
+                <h3>Conclusion <span class="timing-label">30 seconds</span></h3>
+                <p>Wrap up with:</p>
+                <ul>
+                    <li>Restate your recommendation</li>
+                    <li>Note the biggest risk or the biggest opportunity you identified</li>
+                    <li>One sentence on what you learned building this analysis</li>
+                </ul>
+                <h4>Example</h4>
+                <blockquote>
+                    I recommend buying Costco. The biggest risk is margin pressure if they lose pricing power in a recession. But building this analysis taught me how to separate temporary challenges from structural advantages, and Costco's membership model is a structural advantage.
+                </blockquote>
+            </div>
+        </section>
 
-<p><strong>What to show:</strong></p>
-<ul>
-    <li>A chart from your Excel file (revenue trend, margin compression, cash flow, etc.)</li>
-    <li>Specific numbers that support your thesis</li>
-    <li>One key pattern you identified (growth rate, anomaly, competitive advantage)</li>
-</ul>
+        <!-- Presentation Tips -->
+        <section aria-label="Presentation tips">
+            <h2>Presentation Tips</h2>
 
-<div class="example-box">
-    <strong>Example insights:</strong>
-    <ul>
-        <li>&ldquo;Revenue CAGR of 15% exceeded industry average, driven by market share gains in premium segments&rdquo;</li>
-        <li>&ldquo;Operating margins compressed from 18% to 12% over five years due to rising labor costs, a concerning trend&rdquo;</li>
-        <li>&ldquo;Free cash flow grew even while revenue declined, showing excellent cost discipline&rdquo;</li>
-        <li>&ldquo;The company&rsquo;s debt-to-equity ratio tripled in two years, creating refinancing risk&rdquo;</li>
-    </ul>
-</div>
+            <div class="section-box">
+                <h3>Before Recording</h3>
+                <ul>
+                    <li><strong>Practice once.</strong> You do not need a script; just know your main points.</li>
+                    <li><strong>Open your Excel file</strong> to key charts and tabs so you can show them easily.</li>
+                    <li><strong>Have 2-3 specific numbers ready.</strong> Do not improvise the data.</li>
+                    <li><strong>Time yourself.</strong> 2-3 minutes is shorter than you think.</li>
+                </ul>
+            </div>
 
-<p><strong>What to explain:</strong></p>
-<ul>
-    <li>What you found in the financial data that matters most</li>
-    <li>Why this insight supports your Buy/Hold/Sell recommendation</li>
-    <li>How this connects to business fundamentals</li>
-</ul>
+            <div class="section-box">
+                <h3>During Recording</h3>
+                <ul>
+                    <li><strong>Speak clearly and at a moderate pace.</strong> Do not rush.</li>
+                    <li><strong>Show, don't just tell.</strong> Display your Excel charts while explaining them.</li>
+                    <li><strong>Focus on what matters most.</strong> You cannot cover everything in 2-3 minutes.</li>
+                    <li><strong>If you make a mistake,</strong> pause briefly and keep going, or start over. Either is fine.</li>
+                    <li><strong>Show genuine enthusiasm.</strong> Your engagement with the project matters.</li>
+                </ul>
+            </div>
 
-<h3>Conclusion (30 seconds)</h3>
+            <div class="section-box">
+                <h3>After Recording</h3>
+                <ul>
+                    <li><strong>Watch it once.</strong> Make sure audio is clear and video is viewable.</li>
+                    <li><strong>Check length.</strong> Should be 2-3 minutes (4 minutes maximum).</li>
+                    <li><strong>Verify upload.</strong> Make sure the link works before submitting.</li>
+                </ul>
+            </div>
+        </section>
 
-<p>Wrap up with:</p>
-<ul>
-    <li>Restate your recommendation</li>
-    <li>Note the biggest risk OR the biggest opportunity you identified</li>
-    <li>One sentence on what you learned building this analysis</li>
-</ul>
+        <!-- What Strong Videos Look Like -->
+        <section aria-label="What strong videos look like">
+            <h2>What Strong Videos Look Like</h2>
 
-<blockquote>
-    <strong>Example:</strong> &ldquo;I recommend buying Costco. The biggest risk is margin pressure if they lose pricing power in a recession. But building this analysis taught me how to separate temporary challenges from structural advantages, and Costco&rsquo;s membership model is a structural advantage.&rdquo;
-</blockquote>
-</section>
+            <div class="comparison-grid">
+                <div class="comparison-box strong">
+                    <h3>Strong Presentations</h3>
+                    <ul>
+                        <li>Recommendation is clear within the first 10 seconds</li>
+                        <li>Show 1-2 specific charts or numbers from the Excel model</li>
+                        <li>Explain <strong>why</strong> the insights matter, not just what they are</li>
+                        <li>Acknowledge at least one key risk</li>
+                        <li>Stay focused on the main argument (do not try to cover everything)</li>
+                    </ul>
+                </div>
 
-<section aria-label="Presentation tips">
-<h2>Presentation Tips</h2>
+                <div class="comparison-box weak">
+                    <h3>Weak Presentations</h3>
+                    <ul>
+                        <li>Vague or unclear recommendation</li>
+                        <li>Talk about analysis but do not show evidence</li>
+                        <li>List facts without explaining significance</li>
+                        <li>Ignore risks or challenges</li>
+                        <li>Try to cover too much and end up superficial</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-<h3>Before Recording</h3>
+        <!-- Common Questions -->
+        <section aria-label="Common questions">
+            <h2>Common Questions</h2>
 
-<ul>
-    <li><strong>Practice once.</strong> You do not need a script; just know your main points.</li>
-    <li><strong>Open your Excel file</strong> to key charts and tabs so you can show them easily.</li>
-    <li><strong>Have 2&ndash;3 specific numbers ready.</strong> Do not improvise the data.</li>
-    <li><strong>Time yourself.</strong> 2&ndash;3 minutes is shorter than you think.</li>
-</ul>
+            <dl class="faq-list">
+                <div class="faq-item">
+                    <dt>Do I need to be on camera, or can I just do a screen recording?</dt>
+                    <dd>Either works. Choose what you are comfortable with. Screencasts work well for walking through Excel tabs.</dd>
+                </div>
 
-<h3>During Recording</h3>
+                <div class="faq-item">
+                    <dt>What if I don't have good recording equipment?</dt>
+                    <dd>A phone camera with good lighting and a quiet room is fine. Audio clarity matters more than professional video quality.</dd>
+                </div>
 
-<ul>
-    <li><strong>Speak clearly and at moderate pace.</strong> Do not rush.</li>
-    <li><strong>Show, do not just tell.</strong> Display your Excel charts while explaining them.</li>
-    <li><strong>Focus on what matters most.</strong> You cannot cover everything in 2&ndash;3 minutes.</li>
-    <li><strong>If you make a mistake,</strong> pause briefly and keep going, or start over. That is okay.</li>
-    <li><strong>Show genuine enthusiasm.</strong> Your engagement with the project matters.</li>
-</ul>
+                <div class="faq-item">
+                    <dt>Can I use slides instead of showing my Excel directly?</dt>
+                    <dd>Yes. Some students create a few slides with key charts embedded. Just make sure to cite your Excel data.</dd>
+                </div>
 
-<h3>After Recording</h3>
+                <div class="faq-item">
+                    <dt>What if my video is 3:30 instead of 3:00?</dt>
+                    <dd>Small variations are fine. Aim for 2-3 minutes; do not stress if you are slightly over.</dd>
+                </div>
 
-<ul>
-    <li><strong>Watch it once.</strong> Make sure audio is clear and video is viewable.</li>
-    <li><strong>Check length.</strong> Should be 2&ndash;3 minutes (4 minutes max).</li>
-    <li><strong>Verify upload.</strong> Make sure the link works before submitting.</li>
-</ul>
-</section>
+                <div class="faq-item">
+                    <dt>Should I memorize a script?</dt>
+                    <dd>No. Know your key points (company, recommendation, 1-2 insights) and speak naturally. Scripted presentations often sound stiff.</dd>
+                </div>
+            </dl>
+        </section>
 
-<section aria-label="What strong videos look like">
-<h2>What Strong Videos Look Like</h2>
+        <div class="callout" role="region" aria-label="Summary">
+            <p><strong>Bottom line:</strong> Clear recommendation + specific evidence + genuine engagement = strong video. Do not overthink it.</p>
+        </div>
+    </main>
 
-<div class="good-example">
-    <strong>Strong presentations:</strong>
-    <ul role="list" style="list-style: none; margin-left: 0; padding-left: 0;">
-        <li>Recommendation is clear within first 10 seconds</li>
-        <li>Show 1&ndash;2 specific charts or numbers from Excel model</li>
-        <li>Explain WHY the insights matter, not just WHAT they are</li>
-        <li>Acknowledge at least one key risk</li>
-        <li>Stay focused on main argument (do not try to cover everything)</li>
-    </ul>
-</div>
-
-<div class="bad-example">
-    <strong>Weak presentations:</strong>
-    <ul role="list" style="list-style: none; margin-left: 0; padding-left: 0;">
-        <li>Vague or unclear recommendation</li>
-        <li>Talk about analysis but do not show evidence</li>
-        <li>List facts without explaining significance</li>
-        <li>Ignore risks or challenges</li>
-        <li>Try to cover too much and end up superficial</li>
-    </ul>
-</div>
-</section>
-
-<section aria-label="Common questions">
-<h2>Common Questions</h2>
-
-<div class="faq-item">
-    <p class="question">Do I need to be on camera, or can I just do screen recording?</p>
-    <p>Either works. Choose what you are comfortable with. Screencasts work well for walking through Excel tabs.</p>
-</div>
-
-<div class="faq-item">
-    <p class="question">What if I do not have good recording equipment?</p>
-    <p>Phone camera + good lighting + quiet room is fine. Audio clarity matters more than professional video quality.</p>
-</div>
-
-<div class="faq-item">
-    <p class="question">Can I use slides instead of showing my Excel directly?</p>
-    <p>Yes. Some students create a few slides with key charts embedded. Just make sure to cite your Excel data.</p>
-</div>
-
-<div class="faq-item">
-    <p class="question">What if my video is 3:30 instead of 3:00?</p>
-    <p>Small variations are fine. Aim for 2&ndash;3 minutes. Do not stress if you are slightly over.</p>
-</div>
-
-<div class="faq-item">
-    <p class="question">Should I memorize a script?</p>
-    <p>No. Know your key points (company, recommendation, 1&ndash;2 insights) and speak naturally. Scripted presentations often sound stiff.</p>
-</div>
-</section>
-
-<div class="tip-box">
-    <p><strong>Bottom line:</strong> Clear recommendation + specific evidence + genuine engagement = strong video. Do not overthink it.</p>
-</div>
-
-</main>
+    <footer>
+        <p>FINAN I, Unit 14. Video Recording Guide. This resource supports the final investment recommendation presentation.</p>
+    </footer>
 </body>
 </html>
