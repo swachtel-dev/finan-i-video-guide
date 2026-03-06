@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Recording Guide - FINAN I Unit 14</title>
+    <style>
+        @media print {
+            body { max-width: 100%; margin: 0.4in 0.5in; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.65;
+            color: #2c3e50;
+            background: #f9f7f4;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 50px 45px 60px 45px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #0066cc;
+            color: #ffffff;
+            padding: 8px 16px;
+            z-index: 100;
+            font-size: 0.95em;
+            text-decoration: underline;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        *:focus-visible {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        header {
+            margin-bottom: 45px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #0066cc;
+        }
+
+        h1 {
+            font-size: 2.6em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #545454;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-top: 40px;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e8dfd1;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #0066cc;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.98em;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            font-size: 0.98em;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .tool-box {
+            background: #ffffff;
+            padding: 22px 26px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066cc;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .tool-box h4 {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #f0f9ff;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin: 25px 0;
+            border-left: 4px solid #0066cc;
+        }
+
+        .tip-box p {
+            font-size: 0.98em;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .tip-box strong {
+            color: #1e50a0;
+        }
+
+        .example-box {
+            background: #f8f9ff;
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin: 16px 0;
+            border-left: 4px solid #6366f1;
+        }
+
+        .example-box strong {
+            color: #4338ca;
+        }
+
+        blockquote {
+            background: #fef8f0;
+            border-left: 4px solid #f4a460;
+            padding: 15px 20px;
+            margin: 16px 0;
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        .good-example {
+            background: #f0f9f0;
+            padding: 15px 18px;
+            border-radius: 4px;
+            margin: 12px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border-left: 3px solid #059669;
+        }
+
+        .good-example strong { color: #059669; }
+
+        .bad-example {
+            background: #fef2f2;
+            padding: 15px 18px;
+            border-radius: 4px;
+            margin: 12px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border-left: 3px solid #dc2626;
+        }
+
+        .bad-example strong { color: #dc2626; }
+
+        .faq-item {
+            margin-bottom: 16px;
+        }
+
+        .faq-item p {
+            margin-bottom: 6px;
+        }
+
+        .faq-item .question {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header>
+    <h1>Video Recording Guide</h1>
+    <p class="subtitle">How to record and deliver a strong 2&ndash;3 minute investment presentation</p>
+</header>
+
+<main id="main-content">
+
+<section aria-label="Technical setup">
+<h2>Technical Setup</h2>
+
+<h3>Recording Tool Options</h3>
+
+<div class="tool-box">
+    <h4>Zoom</h4>
+    <ol>
+        <li>Start a Zoom meeting (you can be the only participant)</li>
+        <li>Click &ldquo;Share Screen&rdquo; to show your Excel or slides</li>
+        <li>Click &ldquo;Record,&rdquo; then &ldquo;Record to this Computer&rdquo;</li>
+        <li>When finished, click &ldquo;Stop Recording&rdquo;</li>
+        <li>Zoom automatically saves and converts to MP4</li>
+        <li>Upload to YouTube (unlisted) or a file sharing platform</li>
+    </ol>
+</div>
+
+<div class="tool-box">
+    <h4>Loom</h4>
+    <ol>
+        <li>Install Loom browser extension or desktop app</li>
+        <li>Click Loom icon, then choose &ldquo;Screen + Camera&rdquo; or &ldquo;Screen Only&rdquo;</li>
+        <li>Select which window or tab to record</li>
+        <li>Click &ldquo;Start Recording&rdquo;</li>
+        <li>When finished, click &ldquo;Stop.&rdquo; Loom automatically uploads and gives you a shareable link</li>
+        <li>Copy the link to submit</li>
+    </ol>
+</div>
+
+<div class="tool-box">
+    <h4>Phone Camera</h4>
+    <ol>
+        <li>Set up your phone on a stable surface or tripod</li>
+        <li>Frame yourself clearly with good lighting</li>
+        <li>Record yourself presenting (can show printed charts or use a second device to display Excel)</li>
+        <li>Upload the video to YouTube, Google Drive, or Dropbox</li>
+        <li>Get a shareable link</li>
+    </ol>
+</div>
+
+<div class="tool-box">
+    <h4>Other Options</h4>
+    <ul>
+        <li>QuickTime (Mac): screen recording built into macOS</li>
+        <li>OBS Studio (free, professional-grade)</li>
+        <li>PowerPoint record feature (if using slides)</li>
+    </ul>
+</div>
+
+<h3>Technical Tips</h3>
+
+<ul>
+    <li><strong>Audio quality matters more than video quality.</strong> Find a quiet location and speak clearly.</li>
+    <li><strong>Lighting:</strong> Face a window or lamp. Do not have bright light behind you.</li>
+    <li><strong>Framing:</strong> If on camera, position yourself in center of frame with some headroom.</li>
+    <li><strong>Test first:</strong> Record 10 seconds to verify audio and video before doing the full recording.</li>
+</ul>
+</section>
+
+<section aria-label="Content structure">
+<h2>Content Structure</h2>
+
+<h3>Introduction (30 seconds)</h3>
+
+<p>State clearly:</p>
+<ul>
+    <li>Your name</li>
+    <li>The company you analyzed</li>
+    <li>Your investment recommendation (Buy, Hold, or Sell)</li>
+    <li>One-sentence thesis: &ldquo;I recommend [buying/holding/selling] [Company] because...&rdquo;</li>
+</ul>
+
+<blockquote>
+    <strong>Example:</strong> &ldquo;Hi, I am Sarah Chen. I analyzed Costco Wholesale, and I recommend buying the stock. Costco demonstrates consistent revenue growth, industry-leading operating efficiency, and a membership model that creates reliable recurring revenue.&rdquo;
+</blockquote>
+
+<h3>Key Analysis (90 seconds)</h3>
+
+<p>Highlight 1&ndash;2 insights that drove your recommendation. Show evidence from your Excel model.</p>
+
+<p><strong>What to show:</strong></p>
+<ul>
+    <li>A chart from your Excel file (revenue trend, margin compression, cash flow, etc.)</li>
+    <li>Specific numbers that support your thesis</li>
+    <li>One key pattern you identified (growth rate, anomaly, competitive advantage)</li>
+</ul>
+
+<div class="example-box">
+    <strong>Example insights:</strong>
+    <ul>
+        <li>&ldquo;Revenue CAGR of 15% exceeded industry average, driven by market share gains in premium segments&rdquo;</li>
+        <li>&ldquo;Operating margins compressed from 18% to 12% over five years due to rising labor costs, a concerning trend&rdquo;</li>
+        <li>&ldquo;Free cash flow grew even while revenue declined, showing excellent cost discipline&rdquo;</li>
+        <li>&ldquo;The company&rsquo;s debt-to-equity ratio tripled in two years, creating refinancing risk&rdquo;</li>
+    </ul>
+</div>
+
+<p><strong>What to explain:</strong></p>
+<ul>
+    <li>What you found in the financial data that matters most</li>
+    <li>Why this insight supports your Buy/Hold/Sell recommendation</li>
+    <li>How this connects to business fundamentals</li>
+</ul>
+
+<h3>Conclusion (30 seconds)</h3>
+
+<p>Wrap up with:</p>
+<ul>
+    <li>Restate your recommendation</li>
+    <li>Note the biggest risk OR the biggest opportunity you identified</li>
+    <li>One sentence on what you learned building this analysis</li>
+</ul>
+
+<blockquote>
+    <strong>Example:</strong> &ldquo;I recommend buying Costco. The biggest risk is margin pressure if they lose pricing power in a recession. But building this analysis taught me how to separate temporary challenges from structural advantages, and Costco&rsquo;s membership model is a structural advantage.&rdquo;
+</blockquote>
+</section>
+
+<section aria-label="Presentation tips">
+<h2>Presentation Tips</h2>
+
+<h3>Before Recording</h3>
+
+<ul>
+    <li><strong>Practice once.</strong> You do not need a script; just know your main points.</li>
+    <li><strong>Open your Excel file</strong> to key charts and tabs so you can show them easily.</li>
+    <li><strong>Have 2&ndash;3 specific numbers ready.</strong> Do not improvise the data.</li>
+    <li><strong>Time yourself.</strong> 2&ndash;3 minutes is shorter than you think.</li>
+</ul>
+
+<h3>During Recording</h3>
+
+<ul>
+    <li><strong>Speak clearly and at moderate pace.</strong> Do not rush.</li>
+    <li><strong>Show, do not just tell.</strong> Display your Excel charts while explaining them.</li>
+    <li><strong>Focus on what matters most.</strong> You cannot cover everything in 2&ndash;3 minutes.</li>
+    <li><strong>If you make a mistake,</strong> pause briefly and keep going, or start over. That is okay.</li>
+    <li><strong>Show genuine enthusiasm.</strong> Your engagement with the project matters.</li>
+</ul>
+
+<h3>After Recording</h3>
+
+<ul>
+    <li><strong>Watch it once.</strong> Make sure audio is clear and video is viewable.</li>
+    <li><strong>Check length.</strong> Should be 2&ndash;3 minutes (4 minutes max).</li>
+    <li><strong>Verify upload.</strong> Make sure the link works before submitting.</li>
+</ul>
+</section>
+
+<section aria-label="What strong videos look like">
+<h2>What Strong Videos Look Like</h2>
+
+<div class="good-example">
+    <strong>Strong presentations:</strong>
+    <ul role="list" style="list-style: none; margin-left: 0; padding-left: 0;">
+        <li>Recommendation is clear within first 10 seconds</li>
+        <li>Show 1&ndash;2 specific charts or numbers from Excel model</li>
+        <li>Explain WHY the insights matter, not just WHAT they are</li>
+        <li>Acknowledge at least one key risk</li>
+        <li>Stay focused on main argument (do not try to cover everything)</li>
+    </ul>
+</div>
+
+<div class="bad-example">
+    <strong>Weak presentations:</strong>
+    <ul role="list" style="list-style: none; margin-left: 0; padding-left: 0;">
+        <li>Vague or unclear recommendation</li>
+        <li>Talk about analysis but do not show evidence</li>
+        <li>List facts without explaining significance</li>
+        <li>Ignore risks or challenges</li>
+        <li>Try to cover too much and end up superficial</li>
+    </ul>
+</div>
+</section>
+
+<section aria-label="Common questions">
+<h2>Common Questions</h2>
+
+<div class="faq-item">
+    <p class="question">Do I need to be on camera, or can I just do screen recording?</p>
+    <p>Either works. Choose what you are comfortable with. Screencasts work well for walking through Excel tabs.</p>
+</div>
+
+<div class="faq-item">
+    <p class="question">What if I do not have good recording equipment?</p>
+    <p>Phone camera + good lighting + quiet room is fine. Audio clarity matters more than professional video quality.</p>
+</div>
+
+<div class="faq-item">
+    <p class="question">Can I use slides instead of showing my Excel directly?</p>
+    <p>Yes. Some students create a few slides with key charts embedded. Just make sure to cite your Excel data.</p>
+</div>
+
+<div class="faq-item">
+    <p class="question">What if my video is 3:30 instead of 3:00?</p>
+    <p>Small variations are fine. Aim for 2&ndash;3 minutes. Do not stress if you are slightly over.</p>
+</div>
+
+<div class="faq-item">
+    <p class="question">Should I memorize a script?</p>
+    <p>No. Know your key points (company, recommendation, 1&ndash;2 insights) and speak naturally. Scripted presentations often sound stiff.</p>
+</div>
+</section>
+
+<div class="tip-box">
+    <p><strong>Bottom line:</strong> Clear recommendation + specific evidence + genuine engagement = strong video. Do not overthink it.</p>
+</div>
+
+</main>
+</body>
+</html>
